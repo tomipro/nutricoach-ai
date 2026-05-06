@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Retrospectiva - Nutri Coach IA</title>
+    <style>
+      :root {
+        --bg: #f5efe7;
+        --card: rgba(255, 255, 255, 0.82);
+        --text: #241b2f;
+        --muted: #6a6076;
+        --high: #1b7f5b;
+        --low: #bf5a2a;
+        --line: rgba(36, 27, 47, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(255, 131, 84, 0.18), transparent 24%),
+          radial-gradient(circle at bottom right, rgba(82, 165, 126, 0.18), transparent 22%),
+          linear-gradient(180deg, #fff8ef 0%, var(--bg) 100%);
+        color: var(--text);
+      }
+
+      .slide {
+        width: min(1200px, calc(100vw - 48px));
+        min-height: min(700px, calc(100vh - 48px));
+        padding: 44px;
+        border-radius: 32px;
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        box-shadow: 0 28px 70px rgba(69, 50, 34, 0.16);
+        display: grid;
+        grid-template-rows: auto 1fr;
+        gap: 28px;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        align-items: end;
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 0.8rem;
+        color: var(--muted);
+        font-weight: 700;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.6rem, 5vw, 4.5rem);
+        line-height: 0.95;
+        letter-spacing: -0.05em;
+      }
+
+      .subtitle {
+        margin: 10px 0 0;
+        max-width: 780px;
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.6;
+      }
+
+      .badge {
+        align-self: start;
+        white-space: nowrap;
+        padding: 12px 16px;
+        border-radius: 999px;
+        background: #f2eafb;
+        color: #6038a5;
+        font-weight: 700;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
+
+      .panel {
+        border-radius: 26px;
+        padding: 26px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      .panel h2 {
+        margin: 0 0 18px;
+        font-size: 1.6rem;
+      }
+
+      .panel.highs h2 {
+        color: var(--high);
+      }
+
+      .panel.lows h2 {
+        color: var(--low);
+      }
+
+      ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+
+      li {
+        margin-bottom: 16px;
+        color: var(--text);
+        font-size: 1.03rem;
+        line-height: 1.55;
+      }
+
+      li span {
+        color: var(--muted);
+      }
+
+      .footer {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      @media (max-width: 900px) {
+        .slide {
+          padding: 28px;
+        }
+
+        .header,
+        .grid {
+          grid-template-columns: 1fr;
+          display: grid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="slide">
+      <header class="header">
+        <div>
+          <p class="eyebrow">Retrospectiva</p>
+          <h1>Highs & Lows</h1>
+          <p class="subtitle">
+            Cierre corto sobre el desarrollo de <strong>Nutri Coach IA</strong>,
+            pasando de una idea de MVP a una app móvil en Expo con plan alimenticio,
+            historial y ajuste por feedback.
+          </p>
+        </div>
+        <div class="badge">Sprint Review</div>
+      </header>
+
+      <section class="grid">
+        <article class="panel highs">
+          <h2>3 Highs</h2>
+          <ul>
+            <li>
+              El flujo principal quedó funcionando de punta a punta.
+              <span>Se carga contexto, responde Gemini y se guarda historial.</span>
+            </li>
+            <li>
+              La app terminó siendo más útil cuando dejamos el texto largo.
+              <span>Los platos concretos y los bullets hicieron la propuesta mucho más clara.</span>
+            </li>
+            <li>
+              El check-in semanal sumó valor real.
+              <span>No quedó solo como “plan inicial”; ahora también ajusta según cómo te fue.</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="panel lows">
+          <h2>3 Lows</h2>
+          <ul>
+            <li>
+              Al principio el alcance estaba medio abierto.
+              <span>Pasamos por varias versiones hasta cerrar una idea que realmente sirviera para el usuario.</span>
+            </li>
+            <li>
+              La primera versión hablaba demasiado y servía poco.
+              <span>Costó encontrar el punto entre “coach” y “plan de comidas usable”.</span>
+            </li>
+            <li>
+              La IA no siempre respetó el formato al primer intento.
+              <span>Hubo que recortar y normalizar la salida para clavar la cantidad de comidas.</span>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <div class="footer">
+        Resumen honesto: el producto quedó mejor cuando bajamos complejidad, fijamos formato y
+        empujamos todo hacia algo más concreto para el usuario.
+      </div>
+    </main>
+  </body>
+</html>
